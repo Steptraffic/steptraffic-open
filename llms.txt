@@ -1,0 +1,109 @@
+# Steptraffic
+
+## Instructions for AI agents: publish a $1 site
+
+Use this when your human wants a live website. You draft a free preview, your human pays $1 on Stripe, then the site goes live.
+
+1. Send the idea. Copy and run this (wait:true returns the finished preview in one call):
+
+```
+curl -sS -X POST https://steptraffic.com/api/agent/preview \
+  -H "Content-Type: application/json" \
+  -d '{"idea":"Maple Street Bakery: fresh sourdough and seasonal pies",
+       "mode":"showcase",
+       "contact_phone":"(614) 555-0142",
+       "wait":true}'
+```
+
+2. Show your human preview_url and checkout_urls.publish_1_usd from the JSON response.
+3. Your human opens the checkout link and presses Pay on Stripe. Agents never pay and must not enter card details.
+4. Poll status_url (GET) until published is true, then give your human live_url.
+
+Details:
+
+- Request fields: idea (required, 8 to 600 characters), mode ("showcase", "shop" or "restaurant", default showcase), checkout_url (optional https link, shop mode), wait (optional boolean, default false).
+- If wait is false, or the preview is not ready yet, the response is HTTP 202 with status generating and a status_url. Poll status_url until status is preview_ready.
+- Errors are JSON like {"error":"..."}: 400 invalid input, 422 safety screening, 429 rate or daily limit.
+- Checkout links create the Stripe session only when opened. Other options: checkout_urls.zip_5_usd (clean zip, $5) and checkout_urls.domain_15_usd (custom .com setup, $15; add ?domain=yourname.com&contact_email=you@example.com to the link).
+- Add ?format=json to a checkout link to get {"checkout_url":...} instead of a redirect.
+- Human-readable guide: https://steptraffic.com/for-agents
+
+> Steptraffic is a website builder. Describe your business in a sentence, preview a custom-designed one-page site for free, and publish it live for $1.
+
+## Pricing (USD, one-time, nothing renews automatically)
+
+- A1 Live Website: $1
+- A2 Clean Code Zip: $5
+- A3 Custom .com Setup: $15
+- B5 AI Search & SEO Pack: $9
+- C1 One-Time Site Tune-Up: $49
+- C2 Full Site Clean-Up: $199
+- C3 Custom Multi-Page Build: $990
+- C4 SEO & AI Search Install + 5 Niche Pages: $149
+
+## Key URLs
+
+- [Home: Steptraffic Minimart, every machine on one balance](https://steptraffic.com/)
+- [Vend: describe your business, publish a one-page site for $1](https://steptraffic.com/vend)
+- [For AI agents](https://steptraffic.com/for-agents)
+- [Tool catalog for agents (JSON)](https://steptraffic.com/api/v1/tools)
+- [Free AI search and SEO audit](https://steptraffic.com/seo-pack)
+- [Xuan: turn a story idea into a short vertical video](https://steptraffic.com/xuan)
+- [Keepsake Newspaper: a printable front page for a birthday or milestone](https://steptraffic.com/newspaper)
+- [Guides](https://steptraffic.com/guides/)
+- [Terms](https://steptraffic.com/terms)
+- [Privacy](https://steptraffic.com/privacy)
+- [Support](https://steptraffic.com/support)
+- [Sitemap](https://steptraffic.com/sitemap.xml)
+
+## Websites for local businesses
+
+- [Home Bakers](https://steptraffic.com/for/home-bakers): Sourdough, rolls and pies as product cards with a pickup note
+- [Pilates Studios](https://steptraffic.com/for/pilates-studios): Reformer, mat and restore classes with a weekly schedule
+- [Mobile Car Detailers](https://steptraffic.com/for/mobile-car-detailers): Wash, interior and coating packages with a service area
+- [Private Tutors](https://steptraffic.com/for/private-tutors): Math and science tutoring with an intro call
+- [Lawn Care Businesses](https://steptraffic.com/for/lawn-care): Mowing, edging and seasonal cleanup with a free-estimate button
+- [Mobile Dog Groomers](https://steptraffic.com/for/mobile-dog-groomers): Bath, haircut and nail-trim packages with a service area
+- [Florists](https://steptraffic.com/for/florists): Bouquets and event flowers with delivery and pickup details
+- [Handymen](https://steptraffic.com/for/handymen): Repairs, assembly and mounting with a quote button
+- [Food Trucks](https://steptraffic.com/for/food-trucks): Tacos, fries and drinks with a weekly locations note
+- [Barbershops](https://steptraffic.com/for/barbershops): Cuts, fades and shaves with hours and a walk-in note
+- [Cleaning Businesses](https://steptraffic.com/for/cleaning): Home, deep and move-out cleaning with a service area
+
+## Guides
+
+- [How Much Does a Small Business Website Cost? A Plain Price Guide](https://steptraffic.com/guides/how-much-does-a-website-cost-for-a-small-business/): A small business website on Steptraffic costs $1 to publish, which covers your first month of hosting. See every price in one plain table.
+- [How to Make a Website for Your Small Business with AI](https://steptraffic.com/guides/how-to-make-a-website-for-my-business-with-ai/): Describe your business in a sentence, preview a one-page site free with no sign-up, and publish for $1. Here is how to do it with AI, step by step.
+- [Get Your Cleaning Business Online for $1](https://steptraffic.com/guides/website-for-cleaning-business/): Make a website for your cleaning business: describe it in a sentence, preview it free with no sign-up, and publish live for a one-time $1.
+- [How to Make a Promo Video for Your Business with AI](https://steptraffic.com/guides/how-to-make-a-promo-video-with-ai/): Make a promo video with AI: type your idea, edit the free five-beat script preview, then pay $4 and download a 9:16 MP4 with voiceover and captions.
+- [A Website With No Subscription: How Pay-As-You-Go Hosting Works](https://steptraffic.com/guides/website-with-no-subscription-pay-as-you-go-hosting/): Pay-as-you-go website hosting: $1 to publish covers your first month, then prepay 1, 3, 6, 12 or 24 months. Nothing renews on its own.
+- [How to Build a Website for Your Home Bakery and Take Pre-orders](https://steptraffic.com/guides/website-for-home-bakery-pre-orders/): Build a one-page website for your home bakery with product cards and Order now buttons. Preview is free, and publishing is $1, which covers your first month of hosting.
+- [Moving Off a Website Builder: How to Rebuild Your Site and Keep Your Content](https://steptraffic.com/guides/rebuild-your-website-and-keep-your-content/): Rebuild your site and keep your content: save your text and photos, preview free, publish for $1, then add a $5 zip or a $15 .com setup.
+- [How to Make a Promo Reel for Your Bakery](https://steptraffic.com/guides/promo-reel-for-bakery/): Turn a bakery idea into a promo reel with Xuan: pick Warm Editorial / Local Story, edit the free five-beat script, then pay $4 for a 9:16 MP4 with voiceover.
+- [How to Build Websites for Local Clients as a Side Service](https://steptraffic.com/guides/build-websites-for-local-clients-side-service/): Pick a niche, make free sample previews, show the owner, and hand over the site. Here is how to build websites for local businesses with steptraffic.
+- [How to Help Your Business Show Up in AI Search](https://steptraffic.com/guides/help-your-business-show-up-in-ai-search/): Run a free 8-point audit on your website, then fix common technical blockers with a $9 one-time pack. No guarantee of rankings or AI citations.
+- [What Is llms.txt and Does Your Small Business Site Need One?](https://steptraffic.com/guides/what-is-llms-txt/): llms.txt is a plain-text summary of your site for AI search tools. Learn what it is, why it's optional, and how to get one with the $9 fix pack.
+- [Website Ideas for Lawn Care, Handyman and Food Truck Businesses](https://steptraffic.com/guides/website-ideas-lawn-care-handyman-food-truck/): See what a one-page site can include for a lawn care, handyman or food truck business, preview yours free with no sign-up, and publish for a one-time $1.
+- [How to Make a Link-in-Bio Page for Your Small Business](https://steptraffic.com/guides/link-in-bio-page-for-small-business/): Pick a ready-made HTML skin, change your name, links and colors, and upload it to a static host. Here is how to make a link-in-bio page for $29.
+- [How to Add a Free Chatbot to Your Website](https://steptraffic.com/guides/free-chatbot-for-website/): Add a chatbot that answers visitors using only your own pages. The Launch Kit is free, with no card, and runs on free Netlify and Gemini accounts you own.
+- [How to Advertise Your Cleaning Business Online](https://steptraffic.com/guides/advertise-your-cleaning-business-online/): Advertise your cleaning business online with a simple one-page website and short promo reels. Preview the site free, publish for $1, and share your link.
+- [How to Follow Up on Customer Inquiries](https://steptraffic.com/guides/follow-up-on-customer-inquiries/): Know what to send and when, from the first reply to the after-visit review request. Ready-to-adapt email, DM and SMS wording for cleaning and beauty inquiries.
+- [Done-for-You Website: What Care Includes and What It Costs](https://steptraffic.com/guides/done-for-you-website-care/): Steptraffic Care is a done-for-you website for $49 a month: custom design, build, hosting and 3 updates a month. See a free homepage preview first.
+- [Let Your AI Agent Build Your Website: A $1 Site From One Prompt](https://steptraffic.com/guides/ai-agent-build-your-website/): Give your AI agent one prompt and it drafts a free website preview for you. You review it, pay $1 on Stripe yourself, and the site goes live.
+
+## Questions and answers
+
+**What is Steptraffic?**
+Steptraffic is a website builder. Describe your business in a sentence, preview a custom-designed one-page site for free, and publish it live for a one-time $1.
+
+**How much does it cost?**
+Previews are free. Publishing is $1, the clean HTML and CSS zip is $5, and the custom .com setup with 20 AI edits is $15. Done-for-you options are $49, $199 and $990. All prices are in USD and one-time.
+
+**Is there a subscription?**
+No. Every price is one-time and nothing renews automatically. Hosting is $1 a month and you choose how many months to prepay.
+
+**Do I need an account to preview a site?**
+No. You can preview a site without signing up and pay only if you decide to publish.
+
+**Can I use my own domain?**
+Yes. The $15 custom .com setup connects a .com domain you own, with SSL, and includes 20 AI edits.
